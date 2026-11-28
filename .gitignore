@@ -29,6 +29,8 @@ outputs/part[1-5]/**
 !outputs/part[1-5]/**/.gitkeep
 # Part 1 analysis source is stored alongside its reviewed results.
 !outputs/part1/analyze_part1.py
+!outputs/part1/replicate_part1.py
+!outputs/part1/README.md
 
 # Part 2 analysis and review source. Generated tables and figures remain opt-in.
 !outputs/part2/analyze_part2.py
