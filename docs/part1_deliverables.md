@@ -472,7 +472,7 @@ reserved folders; see [output layout](../outputs/README.md).
 python scripts/01_download_part1_data.py --clean-existing-raw
 
 # Existing idealized replication diagnostic, mainly used by Part 2.
-python scripts/02_part1_replication.py
+python outputs/part1/replicate_part1.py
 
 # Descriptive table, daily OLS table and daily-leverage scatter.
 python outputs/part1/analyze_part1.py

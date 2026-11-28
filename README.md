@@ -61,8 +61,12 @@ check.
 
 ```bash
 python scripts/01_download_part1_data.py
-python scripts/02_part1_replication.py
+python outputs/part1/replicate_part1.py
+python outputs/part1/analyze_part1.py
 ```
+
+The older `python scripts/02_part1_replication.py` command remains available
+as a compatibility wrapper.
 
 To rerun only the cleaning step from the frozen raw CSV files, or to use the
 equivalent Stata workflow, run:
