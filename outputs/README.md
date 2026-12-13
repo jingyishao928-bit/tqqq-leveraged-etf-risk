@@ -22,15 +22,20 @@ outputs/
       table_part1_daily_leverage_check.csv
       table_part1_daily_leverage_check.dta
   part2/
+    README.md                # historical return and reset analysis guide
     analyze_part2.py
     check_part2.py
     figures/
     tables/
     part2_report_section.md
     part2_ppt_slides.md
-  part3/                    # reserved
-  part4/                    # reserved
-  part5/                    # reserved
+  part3/
+    README.md                # GARCH/GBM model and simulation guide
+    part3.ipynb
+  part4/
+    README.md                # VaR/ES and scenario analysis guide
+  part5/
+    README.md                # rolling VaR backtests and limits guide
 ```
 
 - Part 1: product mechanics, data foundations and basic daily compounding.
@@ -39,10 +44,10 @@ outputs/
 - Part 4: risk results and comparisons.
 - Part 5: backtesting and risk management.
 
-中文：Part 1 和 Part 2 的产出分别保存在各自目录。其他目录中的 `.gitkeep` 用于保留预定路径。
+中文：五个部分的分析和产出各自保存在对应目录，具体重跑步骤见每个目录下的 README。
 
-When another part starts generating results, create `figures/` and/or
-`tables/` inside its own folder. Keep CSV tables and their corresponding DTA
+When adding results, create `figures/` and/or `tables/` inside the corresponding
+part folder. Keep CSV tables and their corresponding DTA
 files together. The ignore rules exclude unreviewed generated files; add
 reviewed outputs explicitly when making a release.
 

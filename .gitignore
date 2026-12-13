@@ -47,5 +47,8 @@ outputs/part[1-5]/**
 !outputs/part2/part2_references.json
 !outputs/part2/requirements-presentation.txt
 !outputs/part2/results_guide.zh.md
+!outputs/part3/README.md
+!outputs/part4/README.md
+!outputs/part5/README.md
 !outputs/part2/report/Part2_Report.md
 !outputs/part2/report/Part2_Overview.zh.md

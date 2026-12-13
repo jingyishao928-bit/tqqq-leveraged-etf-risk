@@ -128,7 +128,7 @@ The trailing OLS slope with an intercept is $\mathrm{Cov}(a_t,r_t)/\mathrm{Var}(
 
 ## Implication for Part 3
 
-Similar daily leverage can produce different multi-day loss profiles when the underlying variance and return sequence change. Part 3 should estimate the underlying return process and its conditional volatility, using the canonical QQQ log returns adopted in the current Part 3 notebook. QQQ is a tradable proxy for the Nasdaq-100, and the benchmark comparison above gives the magnitude of the historical basis difference. Any simulated log return must be converted to a simple return before daily leverage and compounding. Simulated paths can then support position-specific VaR and ES in Part 4, followed by chronological validation in Part 5. The historical paths and rolling tables above provide diagnostics for this handoff. [Model specification](../../docs/model_specification.md) · [Part 3 notebook](../../part3.ipynb)
+Similar daily leverage can produce different multi-day loss profiles when the underlying variance and return sequence change. Part 3 estimates the underlying return process and conditional volatility using the canonical QQQ log returns. QQQ is a tradable proxy for the Nasdaq-100, and the benchmark comparison above gives the magnitude of the historical basis difference. Simulated log returns are converted to simple returns before daily leverage and compounding. Simulated paths then support position-specific VaR and ES in Part 4, followed by chronological validation in Part 5. The historical paths and rolling tables above provide diagnostics for this handoff. [Model specification](../../docs/model_specification.md) · [Part 3 notebook](../part3/part3.ipynb)
 
 ## 中文摘要
 
