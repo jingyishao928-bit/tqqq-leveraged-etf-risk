@@ -198,13 +198,20 @@ contains sixteen tests for the data, metadata, outputs and existing conventions.
 | `test_configured_window_and_review_observations_are_retained` | Inclusive date filtering, minimum sample length and preservation of flagged rows |
 | `test_pipeline_exports_matching_dates_and_preserves_input` | Two numeric CSV/DTA table pairs, actual date formats, PNG creation and unchanged input bytes |
 
-The complete suite contains twenty-two tests. The analysis export helper also
-checks every generated CSV/DTA round trip for names, values, dates and text.
+`test_part2_analysis.py` adds six tests for the two-day reset identity,
+fixed-share P&L signs, historical path reproduction, and causal rolling
+windows. `test_part5_backtesting.py` adds five tests for prior-only forecast
+windows, exception coverage statistics, ordered transitions, and invalid
+inputs. The root suite contains thirty-three tests. Part 4 has six additional focused
+tests under `outputs/part4/`, for thirty-nine tests across both commands.
+The analysis and Stata export helpers also check CSV/DTA round trips for
+names, values, dates and text.
 
 Run all tests from the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s outputs/part4 -p 'test_*.py' -v
 python outputs/part1/analyze_part1.py
 python scripts/export_part1_stata.py --check-only
 ```

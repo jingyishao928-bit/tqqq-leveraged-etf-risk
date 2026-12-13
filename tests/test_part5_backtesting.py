@@ -58,6 +58,17 @@ class Part5BacktestingTests(unittest.TestCase):
         self.assertEqual([result[key] for key in ("n00", "n01", "n10", "n11")], [1, 1, 1, 1])
         self.assertTrue(np.isfinite(result["p_cc"]))
 
+    def test_coverage_rejects_empty_or_multidimensional_hits(self):
+        for hits in ([], [[False, True]]):
+            with self.subTest(hits=hits), self.assertRaises(ValueError):
+                coverage(hits, 0.05)
+
+    def test_coverage_rejects_nonbinary_hits_and_invalid_nominal_rates(self):
+        cases = (([0, 2], 0.05), ([0, 1], 0.0), ([0, 1], 1.0), ([0, 1], np.nan))
+        for hits, nominal in cases:
+            with self.subTest(hits=hits, nominal=nominal), self.assertRaises(ValueError):
+                coverage(hits, nominal)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 # RMSC 5003 Topic 10 Leveraged ETF Risk
 
-This private course repository studies how a daily leveraged ETF converts underlying returns into multi-day performance and tail risk. The initial product set is QQQ, TQQQ, and SQQQ. Product facts, sample dates, and empirical conclusions must be verified before presentation or submission.
+This course repository studies how a daily leveraged ETF converts underlying returns into multi-day performance and tail risk. The initial product set is QQQ, TQQQ, and SQQQ. Product facts, sample dates, and empirical conclusions must be verified before presentation or submission.
 
 ## Research questions
 
@@ -29,27 +29,40 @@ python -m pip install -r requirements.txt
 
 ## Tests
 
-The repository includes standard-library tests for the financial conventions
-and the reviewed Part 1 data snapshot. See
+The repository includes tests for the financial conventions, data snapshot,
+analysis pipelines, and risk backtesting. See
 [tests/README.md](tests/README.md) for the detailed data period, sources,
 transformations, quality checks, change record, and test coverage.
 
 ```bash
 python -m unittest discover -s tests -v
+python -m unittest discover -s outputs/part4 -p 'test_*.py' -v
 ```
 
-## Planned execution order
+Part 4 has six focused risk tests in its own folder. Five Part 5 backtesting
+tests are included in the root test command.
+
+## Part-specific reproduction
 
 ```bash
-python scripts/01_download_data.py
-python scripts/02_prepare_data.py
-python scripts/03_fit_models.py
-python scripts/04_run_simulation.py
-python scripts/05_calculate_risk.py
+python scripts/01_download_part1_data.py --clean-existing-raw
+python outputs/part1/analyze_part1.py
+python outputs/part1/replicate_part1.py
+python outputs/part2/analyze_part2.py
+python outputs/part2/part2_research.py --output-dir outputs/part2
+python -m nbconvert --to notebook --execute --output-dir tmp/part3 outputs/part3/part3.ipynb
+python outputs/part4/part4_risk_results.py
 python scripts/06_run_backtest.py
+python scripts/export_part1_stata.py
 ```
 
-Scripts are scaffolds until their owners implement and test the corresponding modules. Do not present placeholder output as an empirical result.
+Part-specific guides document inputs, generated outputs, and limitations:
+[`Part 1`](outputs/part1/README.md), [`Part 2`](outputs/part2/README.md),
+[`Part 3`](outputs/part3/README.md), [`Part 4`](outputs/part4/README.md), and
+[`Part 5`](outputs/part5/README.md). The Part 3 notebook saves regenerated
+tables and figures under `outputs/part3/`; the `tmp/part3/` path is only the
+executed notebook copy. The Stata export command refreshes all tracked CSV/DTA
+pairs and verifies each round trip.
 
 ## Reviewed data status
 
@@ -127,6 +140,14 @@ The analysis uses the same frozen CSV and writes historical paths, attribution
 and comparisons, the report section and the four-slide script. See the
 [Part 2 guide](outputs/part2/README.md) for table definitions and verification.
 
+## Project status
+
+The repository contains reproducible data and analysis for all five project
+parts. Part 3 is implemented as an executable Jupyter notebook; Parts 4 and 5
+use maintained Python entry points. These are research and course-project
+results, not investment advice or proof that any model is adequate in every
+market regime.
+
 ## Team ownership
 
 Generated results are grouped by presentation part under `outputs/part1/`
@@ -138,10 +159,10 @@ Shared raw/processed data and audit metadata remain under `data/`.
 | Workstream | Main responsibility | Primary locations |
 |---|---|---|
 | A | Product research, integration, slides and report | `docs/product_profile.md`, `slides/`, `report/` |
-| B | Data, return definitions and daily-reset wealth mechanics | `data.py`, `mechanics.py`, scripts 01-02 |
-| C | GBM/GARCH-t estimation and simulation | `models.py`, `simulation.py`, scripts 03-04 |
-| D | VaR/ES, scenarios and 1x benchmark | `risk.py`, `scenarios.py`, script 05 |
-| E | Backtesting, coverage tests and limits | `backtesting.py`, script 06 |
+| B | Data, return definitions and daily-reset wealth mechanics | `data/`, `scripts/01_download_part1_data.py`, `outputs/part1/` |
+| C | GBM/GARCH-t estimation and simulation | `outputs/part3/part3.ipynb`, `src/leveraged_etf_risk/` |
+| D | VaR/ES, scenarios and 1x benchmark | `outputs/part4/`, `src/leveraged_etf_risk/risk.py` |
+| E | Backtesting, coverage tests and limits | `outputs/part5/part5_backtest.py`, `tests/test_part5_backtesting.py` |
 
 Ownership means primary review responsibility, not exclusive permission to edit a file.
 

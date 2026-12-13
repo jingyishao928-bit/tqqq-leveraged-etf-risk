@@ -9,6 +9,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/06_run_backtest.py
+python -m unittest discover -s tests -p 'test_part5_backtesting.py' -v
 ```
 
 The analysis uses NumPy, pandas, SciPy, arch, Matplotlib and PyYAML. The equivalent direct command is `python outputs/part5/part5_backtest.py`. Pass `--output-dir /path/to/results` to either command to generate a comparison run with its own `tables/` and `figures/` directories.

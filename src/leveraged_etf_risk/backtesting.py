@@ -16,7 +16,14 @@ def _log_likelihood(events, total, probability=None):
 
 def coverage(hits, nominal):
     """Return coverage statistics for ordered Boolean hits and a nominal hit probability."""
-    hits = np.asarray(hits, dtype=int)
+    raw_hits = np.asarray(hits)
+    if raw_hits.ndim != 1 or raw_hits.size == 0:
+        raise ValueError("hits must be a non-empty one-dimensional sequence")
+    if not np.isin(raw_hits, [0, 1, False, True]).all():
+        raise ValueError("hits must contain only binary exception indicators")
+    if not np.isscalar(nominal) or not np.isfinite(nominal) or not 0 < nominal < 1:
+        raise ValueError("nominal exception probability must be between zero and one")
+    hits = raw_hits.astype(int)
     n, k = len(hits), int(hits.sum())
     uc = 2 * (_log_likelihood(k, n) - _log_likelihood(k, n, nominal))
     n00, n01, n10, n11 = np.bincount(2 * hits[:-1] + hits[1:], minlength=4)
