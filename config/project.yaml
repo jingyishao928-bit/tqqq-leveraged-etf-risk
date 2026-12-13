@@ -37,6 +37,11 @@ simulation:
 backtest:
   estimation_window: 500
   horizon_days: 1
+  block_horizon_days: 10
+  output_dir: outputs/part5
+  limit_confidence: 0.99
+  limit_stress_case: Turbulent
+  limit_budget_usd: 1000
 
 part2:
   output_dir: outputs/part2
