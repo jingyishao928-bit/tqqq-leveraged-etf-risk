@@ -144,3 +144,12 @@ Shared raw/processed data and audit metadata remain under `data/`.
 | E | Backtesting, coverage tests and limits | `backtesting.py`, script 06 |
 
 Ownership means primary review responsibility, not exclusive permission to edit a file.
+
+
+## Run the Part 5 analysis
+
+python scripts/06_run_backtest.py
+
+See [Part 5 README](outputs/part5/README.md)
+for methodology, results, risk limits,
+and numerical reproducibility.
