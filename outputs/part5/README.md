@@ -15,6 +15,10 @@ The analysis uses NumPy, pandas, SciPy, arch, Matplotlib and PyYAML. The equival
 
 The program verifies the frozen [Part 1 returns](../../data/processed/clean_returns.csv) against the [checksum manifest](../../data/metadata/part1_checksums.csv), reuses [Part 4's calibration and simulation](../part4/part4_analysis.py), and reads Part 4's [baseline risk](../part4/tables/part4_base_var_es.csv) and [volatility scenarios](../part4/tables/part4_volatility_scenarios.csv) for the limits. All inputs are available in the checkout. See [project settings](../../config/project.yaml) for the estimation window, horizons, path count, seed, confidence levels and risk budget.
 
+### Numerical reproducibility
+
+The supplied tables were reproduced with Python 3.12, arch 8.0.0, NumPy 1.26.1, pandas 2.1.4 and SciPy 1.12.0. That run matched all numeric fields, with eight signed zeros serialized as `0.0`. The repository's supported dependency ranges are newer. A second run with arch 8.0.0, NumPy 2.2.6, pandas 2.2.3 and SciPy 1.15.3 reproduced the exception flags, counts and limits. Its individual VaR forecasts differed by up to 1.19 percentage points of initial exposure. At the largest difference, fitting the same training values gave Student-t degrees of freedom of 39.55 and 40.23. Passing the reference fit into the newer simulation recovered the reference VaR. Use `--output-dir` to compare runtime versions against the checked-in tables.
+
 ## Backtest design
 
 - The sample contains 1,983 aligned daily returns from 2019-01-03 through 2026-11-20. At each origin, use only the previous 500 trading days through the origin close. Refit a GARCH(1,1) model with standardized Student-t innovations to demeaned QQQ log returns and re-estimate the mean daily gap between three times QQQ's simple return and TQQQ's simple return.
