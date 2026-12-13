@@ -200,9 +200,9 @@ contains sixteen tests for the data, metadata, outputs and existing conventions.
 
 `test_part2_analysis.py` adds six tests for the two-day reset identity,
 fixed-share P&L signs, historical path reproduction, and causal rolling
-windows. `test_part5_backtest.py` adds five tests for exception coverage
-statistics, transition counts, degenerate samples, and invalid inputs. The
-root suite contains thirty-three tests. Part 4 has six additional focused
+windows. `test_part5_backtesting.py` adds five tests for prior-only forecast
+windows, exception coverage statistics, ordered transitions, and invalid
+inputs. The root suite contains thirty-three tests. Part 4 has six additional focused
 tests under `outputs/part4/`, for thirty-nine tests across both commands.
 The analysis and Stata export helpers also check CSV/DTA round trips for
 names, values, dates and text.

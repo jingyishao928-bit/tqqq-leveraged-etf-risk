@@ -52,3 +52,7 @@ outputs/part[1-5]/**
 !outputs/part5/README.md
 !outputs/part2/report/Part2_Report.md
 !outputs/part2/report/Part2_Overview.zh.md
+
+# Part 5 analysis source and reproduction guide.
+!outputs/part5/part5_backtest.py
+!outputs/part5/README.md

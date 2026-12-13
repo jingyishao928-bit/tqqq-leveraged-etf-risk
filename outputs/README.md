@@ -34,8 +34,14 @@ outputs/
     part3.ipynb
   part4/
     README.md                # VaR/ES and scenario analysis guide
+    part4_risk_results.py
+    figures/
+    tables/
   part5/
     README.md                # rolling VaR backtests and limits guide
+    part5_backtest.py
+    figures/
+    tables/
 ```
 
 - Part 1: product mechanics, data foundations and basic daily compounding.

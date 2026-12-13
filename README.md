@@ -1,6 +1,6 @@
 # RMSC 5003 Topic 10 Leveraged ETF Risk
 
-This private course repository studies how a daily leveraged ETF converts underlying returns into multi-day performance and tail risk. The initial product set is QQQ, TQQQ, and SQQQ. Product facts, sample dates, and empirical conclusions must be verified before presentation or submission.
+This course repository studies how a daily leveraged ETF converts underlying returns into multi-day performance and tail risk. The initial product set is QQQ, TQQQ, and SQQQ. Product facts, sample dates, and empirical conclusions must be verified before presentation or submission.
 
 ## Research questions
 
@@ -39,8 +39,8 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s outputs/part4 -p 'test_*.py' -v
 ```
 
-Part 4 has six focused risk tests in its own folder. Five Part 5 exception
-calculation and input-validation tests are included in the root test command.
+Part 4 has six focused risk tests in its own folder. Five Part 5 backtesting
+tests are included in the root test command.
 
 ## Part-specific reproduction
 
@@ -52,7 +52,7 @@ python outputs/part2/analyze_part2.py
 python outputs/part2/part2_research.py --output-dir outputs/part2
 python -m nbconvert --to notebook --execute --output-dir tmp/part3 outputs/part3/part3.ipynb
 python outputs/part4/part4_risk_results.py
-python outputs/part5/part5_backtest.py . outputs/part5
+python scripts/06_run_backtest.py
 python scripts/export_part1_stata.py
 ```
 
@@ -162,6 +162,15 @@ Shared raw/processed data and audit metadata remain under `data/`.
 | B | Data, return definitions and daily-reset wealth mechanics | `data/`, `scripts/01_download_part1_data.py`, `outputs/part1/` |
 | C | GBM/GARCH-t estimation and simulation | `outputs/part3/part3.ipynb`, `src/leveraged_etf_risk/` |
 | D | VaR/ES, scenarios and 1x benchmark | `outputs/part4/`, `src/leveraged_etf_risk/risk.py` |
-| E | Backtesting, coverage tests and limits | `outputs/part5/part5_backtest.py`, `tests/test_part5_backtest.py` |
+| E | Backtesting, coverage tests and limits | `outputs/part5/part5_backtest.py`, `tests/test_part5_backtesting.py` |
 
 Ownership means primary review responsibility, not exclusive permission to edit a file.
+
+
+## Run the Part 5 analysis
+
+python scripts/06_run_backtest.py
+
+See [Part 5 README](outputs/part5/README.md)
+for methodology, results, risk limits,
+and numerical reproducibility.
